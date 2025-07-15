@@ -7,6 +7,7 @@ this is documentation for that internal api.
 sid
 
 ### returns
+The tree in json format:
 
 ```JSON
 {
@@ -38,7 +39,52 @@ sid
 }
 ```
 
+
+## GET /api/notes/(noteid)
+Get a note's info.
+
+### expects
+sid
+
+### returns
+```JSON
+{
+  "noteId": "JPiPByfvo2lA",
+  "title": "(title)",
+  "isProtected": false,
+  "type": "text",
+  "mime": "text/html",
+  "blobId": "z4PhNX7vuL3xVChQ1m2A",
+  "isDeleted": false,
+  "dateCreated": "2025-06-27 22:48:01.909-0500",
+  "dateModified": "2025-06-27 22:48:08.218-0500",
+  "utcDateCreated": "2025-06-28 03:49:02.311Z",
+  "utcDateModified": "2025-06-28 03:49:08.584Z"
+}
+```
+
+
+## GET /api/notes/(noteid)/blob
+Gets a note's content.
+
+### expects
+sid
+
+### returns
+```JSON
+{
+    "blobId": "JUqrmgvaDxRcBCEluWgX",
+    "content": "(content in HTML)"
+    "contentLength": 42,
+    "dateModified": "2025-06-18 18:10:39.807-0500",
+    "utcDateModified": "2025-06-18 23:11:35.119Z"
+}
+```
+
+
 ## PUT /api/notes/(noteid)/data
+Updates a note with payload data (HTML).
+
 ### expects
 sid
 csrf
@@ -53,7 +99,10 @@ payload:
 ### returns
 nothing if valid, various error messages (auth or csrf) if not
 
+
 ## DELETE /api/notes/(noteid)
+Deletes a note (still accessible in history).
+
 ### expects
 sid
 (maybe) csrf
@@ -62,7 +111,10 @@ sid
 ### returns
 nothing if valid
 
+
 ## POST /api/notes/(noteid)/children
+Creates a note under the specified noteid (root for no parent)
+
 ### expects
 query:
 
