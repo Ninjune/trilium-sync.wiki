@@ -7,7 +7,9 @@ sid
 ### returns
 ```JS
 {
-    branches: {},
+    branches: [
+
+    ],
     notes: {
 
     },
