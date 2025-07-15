@@ -161,7 +161,8 @@ payload:
 ```
 
 
-## DELETE /api/branches/6lUpvQ6WVcKt_1POAz5wykZ8p?taskId=wNRmwBc2jS&eraseNotes=false&last=true
+## DELETE /api/branches/(branchId)
+branchId is parentNoteId_noteId
 
 ### expects
 sid
