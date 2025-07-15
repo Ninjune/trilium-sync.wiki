@@ -35,4 +35,72 @@ sid
     }]
 }
 ```
-## 
+
+## PUT /api/notes/(noteid)/data
+### expects
+sid
+csrf
+
+payload:
+```JSON
+{
+    "content": "the content you want to put in html format"
+}
+```
+
+### returns
+nothing if valid, various error messages (auth or csrf) if not
+
+## DELETE /api/notes/(noteid)
+### expects
+sid
+(maybe) csrf
+(maybe) query data
+
+### returns
+nothing if valid
+
+## POST /api/notes/(noteid)/children
+### expects
+query:
+
+```
+target: into
+```
+payload:
+```JSON
+{
+    "content": "",
+    "isProtected": false,
+    "type": "text"
+}
+```
+
+### returns
+```JSON
+{
+    "note": {
+        "noteId": "im5ePFrRsISg",
+        "title": "New note",
+        "isProtected": false,
+        "type": "text",
+        "mime": "text/html",
+        "blobId": "z4PhNX7vuL3xVChQ1m2A",
+        "isDeleted": false,
+        "dateCreated": "2025-07-14 23:50:44.824-0500",
+        "dateModified": "2025-07-14 23:50:44.824-0500",
+        "utcDateCreated": "2025-07-15 04:50:56.738Z",
+        "utcDateModified": "2025-07-15 04:50:56.739Z"
+    },
+    "branch": {
+        "branchId": "root_im5ePFrRsISg",
+        "noteId": "im5ePFrRsISg",
+        "parentNoteId": "root",
+        "prefix": null,
+        "notePosition": 1000000149,
+        "isExpanded": false,
+        "isDeleted": false,
+        "utcDateModified": "2025-07-15 04:50:56.741Z"
+    }
+}
+```
