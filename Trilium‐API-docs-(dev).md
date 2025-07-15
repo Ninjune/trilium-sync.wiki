@@ -102,6 +102,7 @@ nothing if valid, various error messages (auth or csrf) if not
 
 ## DELETE /api/notes/(noteid)
 Deletes a note (still accessible in history).
+do not use this!! will delete the clones as well.
 
 ### expects
 sid
@@ -156,5 +157,26 @@ payload:
         "isDeleted": false,
         "utcDateModified": "2025-07-15 04:50:56.741Z"
     }
+}
+```
+
+
+## DELETE /api/branches/6lUpvQ6WVcKt_1POAz5wykZ8p?taskId=wNRmwBc2jS&eraseNotes=false&last=true
+
+### expects
+sid
+(maybe) csrf
+
+query:
+```
+taskId: wNRmwBc2jS(?)
+eraseNotes: false -- specifies if the note should be perma deleted
+last: true(?)
+```
+
+### returns
+```
+{
+    "noteDeleted": false -- specifies if the note was cloned or not
 }
 ```
