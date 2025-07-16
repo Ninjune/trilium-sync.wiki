@@ -3,8 +3,16 @@ trilium-sync uses the internal api instead of the external api.
 this is documentation for that internal api.
 
 ## GET /api/tree
+gets the tree data for the currently expanded notes.
+
+if you want the full expanded tree data, use the subTreeNoteId: root
+
 ### expects
 sid
+(optional) query:
+```
+subTreeNoteId: (noteId)
+```
 
 ### returns
 The tree in json format:
