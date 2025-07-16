@@ -189,3 +189,24 @@ last: true(?)
     "noteDeleted": false -- specifies if the note was cloned or not
 }
 ```
+
+
+## PUT api/branches/none_root/expanded-subtree/1
+expands the full tree(?)
+
+### expects
+sid
+(maybe) csrf
+
+### returns
+```JSON
+{
+    "branchIds": [
+        "root__hidden",
+        "root_uhTCDg8f7fwU",
+        "root_mYB5JsTPXW9M",
+        "root_XqlkmGruhUqh",
+        "root_bOVZfVVuqeF4"
+    ]
+}
+```
