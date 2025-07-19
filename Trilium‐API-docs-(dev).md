@@ -210,3 +210,20 @@ sid
     ]
 }
 ```
+
+## PUT /api/notes/(noteId)/title
+updates the title of a note
+
+### expects
+sid
+(maybe csrf)
+
+payload:
+```JSON
+{
+    "title": "(new title)"
+}
+```
+
+### returns
+Same as GET /api/notes/(noteId)
